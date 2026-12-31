@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کافه شیرین‌کافه | قهوه تازه، شیرینی روز و یک فنجان آرامش</title>
+<meta name="description" content="کافه شیرین‌کافه؛ قهوه تازه رست‌شده، شیرینی و کیک روز، صبحانه کامل و فضایی دنج برای دورهمی. منو، رزرو میز و سفارش آنلاین.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B2416'/%3E%3Cpath d='M18 26h24v12a10 10 0 0 1-10 10h-4a10 10 0 0 1-10-10V26z' fill='%23E0B07A'/%3E%3Cpath d='M42 29h4a6 6 0 0 1 0 12h-4' fill='none' stroke='%23E0B07A' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url(assets/fonts/Vazirmatn-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(assets/fonts/Vazirmatn-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(assets/fonts/Vazirmatn-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Lalezar;src:url(assets/fonts/Lalezar.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{
+  --brown:#3B2416; --brown2:#4E3020; --caramel:#C68B4E; --caramel2:#E0B07A;
+  --cream:#F8F1E7; --cream2:#EFE2D0; --ink:#2A1A10; --muted:#7A6555; --white:#fff;
+  --shadow:0 18px 40px -18px rgba(59,36,22,.35);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Vazirmatn,sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.disp{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;line-height:1.4}
+section{padding:86px 0}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(198,139,78,.15);color:#8B5A24;font-weight:700;font-size:.8rem;padding:7px 16px;border-radius:99px;margin-bottom:14px}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--caramel)}
+h2.sec-title{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(1.9rem,4vw,2.9rem);color:var(--brown);line-height:1.4}
+.sec-lead{color:var(--muted);max-width:620px;margin-top:10px}
+.sec-head{margin-bottom:44px}
+.center{text-align:center}
+.center .sec-lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 28px;border-radius:99px;font-weight:700;font-size:.95rem;border:0;cursor:pointer;transition:.25s;white-space:nowrap}
+.btn-main{background:var(--brown);color:#FFF4E6;box-shadow:0 10px 24px -10px rgba(59,36,22,.6)}
+.btn-main:hover{background:var(--caramel);color:var(--brown);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:#FFF4E6;border:1.5px solid rgba(255,244,230,.55)}
+.btn-ghost:hover{background:#FFF4E6;color:var(--brown)}
+.btn-caramel{background:var(--caramel);color:var(--brown)}
+.btn-caramel:hover{background:var(--brown);color:#FFF4E6;transform:translateY(-2px)}
+
+/* ---------- header ---------- */
+header{position:fixed;top:0;right:0;left:0;z-index:60;transition:.3s;padding:14px 0}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(248,241,231,.92);backdrop-filter:blur(14px);border:1px solid rgba(59,36,22,.08);border-radius:99px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px -18px rgba(59,36,22,.35)}
+header.scrolled{padding:8px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:Lalezar,sans-serif;font-size:1.5rem;color:var(--brown)}
+.logo .cup{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brown),var(--brown2));display:grid;place-items:center;color:var(--caramel2)}
+nav.menu{display:flex;gap:4px}
+nav.menu a{padding:9px 15px;border-radius:99px;font-size:.92rem;font-weight:700;color:var(--brown2);transition:.2s}
+nav.menu a:hover{background:rgba(198,139,78,.16);color:var(--brown)}
+.hdr-cta{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;background:var(--brown);color:#FFF4E6;border:0;font-size:1.2rem;cursor:pointer}
+@media(max-width:980px){
+  nav.menu{position:fixed;top:78px;right:4%;left:4%;background:var(--cream);border:1px solid rgba(59,36,22,.1);border-radius:24px;flex-direction:column;padding:14px;gap:2px;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.25s}
+  nav.menu.open{opacity:1;visibility:visible;transform:none}
+  nav.menu a{padding:12px 16px}
+  .burger{display:grid;place-items:center}
+  .hdr-cta .btn{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 70px;color:#FFF4E6;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(42,22,10,.92) 8%,rgba(42,22,10,.72) 45%,rgba(42,22,10,.25) 100%)}
+.hero h1{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1.35;max-width:640px;margin:16px 0 14px}
+.hero h1 span{color:var(--caramel2)}
+.hero p{max-width:520px;color:#EADBC8;font-size:1.05rem}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px}
+.hero-stats b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:2.1rem;color:var(--caramel2);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:#D9C6B0}
+[dir=rtl] .hero-stats{flex-direction:row-reverse;justify-content:flex-end}
+
+/* ---------- features strip ---------- */
+.strip{background:var(--brown);color:#F5E7D3;padding:0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:26px 0}
+.feat{display:flex;align-items:center;gap:12px;padding:12px 16px;border-inline-start:1px solid rgba(224,176,122,.22)}
+.feat:first-child{border:0}
+.feat i{width:44px;height:44px;flex:none;border-radius:14px;background:rgba(224,176,122,.16);display:grid;place-items:center;color:var(--caramel2)}
+.feat b{display:block;font-size:.95rem}
+.feat small{color:#C9B49C;font-size:.78rem}
+@media(max-width:900px){.strip .wrap{grid-template-columns:repeat(2,1fr)}.feat:nth-child(3){border:0}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.about-img{position:relative}
+.about-img main{display:block;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.4}
+.about-img main img{width:100%;height:100%;object-fit:cover}
+.about-badge{position:absolute;bottom:22px;left:-14px;background:var(--caramel);color:var(--brown);border-radius:18px;padding:14px 20px;font-weight:900;line-height:1.5;box-shadow:var(--shadow)}
+.about-badge small{display:block;font-weight:400;font-size:.75rem}
+.about p{color:var(--muted);margin-top:14px}
+.about ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+.about li{display:flex;gap:10px;align-items:flex-start;font-weight:700;color:var(--brown2)}
+.about li::before{content:"";width:20px;height:20px;flex:none;margin-top:4px;border-radius:50%;background:var(--caramel);box-shadow:inset 0 0 0 4px var(--cream)}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:36px}.about-badge{left:12px}}
+
+/* ---------- menu ---------- */
+#menu{background:var(--cream2)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.tab{border:1.5px solid rgba(59,36,22,.15);background:transparent;color:var(--brown2);padding:10px 22px;border-radius:99px;font-weight:700;cursor:pointer;transition:.2s;font-size:.9rem}
+.tab:hover{border-color:var(--caramel)}
+.tab.on{background:var(--brown);color:#FFF4E6;border-color:var(--brown)}
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 34px}
+.mi{display:flex;gap:14px;background:rgba(255,255,255,.55);border:1px solid rgba(59,36,22,.07);border-radius:18px;padding:16px 18px;transition:.25s;align-items:center}
+.mi:hover{background:#fff;transform:translateY(-3px);box-shadow:var(--shadow)}
+.mi .ic{width:52px;height:52px;flex:none;border-radius:16px;background:linear-gradient(135deg,#F0DFC8,#E2C39A);display:grid;place-items:center;font-size:1.5rem}
+.mi h4{font-size:1rem;font-weight:900;color:var(--brown)}
+.mi p{font-size:.8rem;color:var(--muted);line-height:1.7}
+.mi .price{margin-inline-start:auto;font-weight:900;color:#8B5A24;white-space:nowrap;font-size:.95rem}
+.mi .price small{font-weight:400;font-size:.7rem}
+@media(max-width:820px){.menu-grid{grid-template-columns:1fr}}
+
+/* ---------- featured ---------- */
+.f-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fc{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 14px 34px -24px rgba(59,36,22,.4);transition:.3s}
+.fc:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.fc .ph{aspect-ratio:4/3;overflow:hidden}
+.fc .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.fc:hover .ph img{transform:scale(1.07)}
+.fc .b{padding:22px}
+.fc .b b{display:block;font-size:1.08rem;color:var(--brown);margin-bottom:6px}
+.fc .b p{font-size:.85rem;color:var(--muted)}
+.fc .row{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.fc .row b{color:#8B5A24}
+@media(max-width:860px){.f-cards{grid-template-columns:1fr}}
+
+/* ---------- gallery ---------- */
+#gallery{background:var(--brown);color:#F5E7D3}
+#gallery .sec-title{color:#FFF4E6}
+#gallery .sec-lead{color:#D2BEAA}
+#gallery .tag{background:rgba(224,176,122,.16);color:var(--caramel2)}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.g-item{border-radius:20px;overflow:hidden;cursor:zoom-in;position:relative}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.g-item:hover img{transform:scale(1.08)}
+.g-item::after{content:"＋";position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#fff;background:rgba(42,22,10,.35);opacity:0;transition:.3s}
+.g-item:hover::after{opacity:1}
+.g-item.tall{grid-row:span 2}
+.g-item.wide{grid-column:span 2}
+@media(max-width:860px){.g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}.g-item.wide{grid-column:span 1}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(20,10,5,.92);z-index:100;display:grid;place-items:center;padding:24px;opacity:0;visibility:hidden;transition:.25s}
+.lb.on{opacity:1;visibility:visible}
+.lb img{max-width:min(920px,94vw);max-height:84vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:22px;left:22px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.2rem;cursor:pointer}
+
+/* ---------- testimonials ---------- */
+.t-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tc{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:0 14px 34px -26px rgba(59,36,22,.5);position:relative}
+.tc .q{font-family:Lalezar,sans-serif;font-size:3rem;color:var(--caramel);line-height:1;opacity:.6}
+.tc p{font-size:.9rem;color:var(--brown2);margin:6px 0 18px}
+.tc .who{display:flex;align-items:center;gap:12px}
+.tc .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--caramel2),var(--caramel));display:grid;place-items:center;font-weight:900;color:var(--brown);font-family:Lalezar,sans-serif;font-size:1.15rem}
+.tc .who b{display:block;font-size:.9rem;color:var(--brown)}
+.tc .who small{color:var(--muted);font-size:.75rem}
+.stars{color:var(--caramel);letter-spacing:2px;font-size:.85rem;margin-top:2px}
+@media(max-width:860px){.t-cards{grid-template-columns:1fr}}
+
+/* ---------- reserve ---------- */
+#reserve{background:var(--cream2)}
+.rsv{display:grid;grid-template-columns:1fr 1.1fr;gap:34px;align-items:stretch}
+.rsv-info{background:linear-gradient(160deg,var(--brown),var(--brown2));color:#F5E7D3;border-radius:var(--radius);padding:38px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+.rsv-info h3{font-family:Lalezar,sans-serif;font-weight:400;font-size:2rem;line-height:1.4;color:#FFF4E6}
+.rsv-info p{color:#D2BEAA;font-size:.9rem;margin-top:8px}
+.rsv-info .contact{display:grid;gap:14px}
+.rsv-info .contact div{display:flex;gap:12px;align-items:center;font-size:.9rem}
+.rsv-info .contact i{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(224,176,122,.16);display:grid;place-items:center;color:var(--caramel2)}
+.rsv-form{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:.82rem;font-weight:700;color:var(--brown2);margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;border:1.5px solid #E7D8C4;border-radius:14px;padding:12px 14px;font-size:.9rem;background:#FDF9F4;color:var(--ink);outline:none;transition:.2s}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--caramel);background:#fff;box-shadow:0 0 0 4px rgba(198,139,78,.14)}
+.fld textarea{resize:vertical;min-height:84px}
+.fld .err{color:#B3261E;font-size:.75rem;display:none;margin-top:4px}
+.fld.bad input,.fld.bad select{border-color:#B3261E}
+.fld.bad .err{display:block}
+.ok-msg{display:none;background:#EAF6EC;color:#1E6B33;border:1px solid #BFE3C8;border-radius:16px;padding:16px 18px;font-weight:700;font-size:.9rem;margin-top:14px}
+.ok-msg.show{display:block;animation:pop .35s}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:900px){.rsv{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
+
+/* ---------- hours & map ---------- */
+.hm{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card-h{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:0 14px 34px -26px rgba(59,36,22,.45)}
+.card-h h3{font-family:Lalezar,sans-serif;font-weight:400;font-size:1.6rem;color:var(--brown);margin-bottom:16px}
+.hrow{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed #EADCC9;font-size:.9rem}
+.hrow:last-child{border:0}
+.hrow span{color:var(--muted)}
+.hrow b{color:var(--brown)}
+.map-link{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--cream);border-radius:16px;padding:16px 18px;margin-top:18px;font-weight:700;font-size:.88rem;color:var(--brown);transition:.2s}
+.map-link:hover{background:var(--cream2)}
+.map-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:340px;background:linear-gradient(135deg,#EADCC9,#D9C1A1);display:grid;place-items:center;text-align:center;padding:30px}
+.map-card .pin{width:64px;height:64px;border-radius:50% 50% 50% 0;background:var(--brown);transform:rotate(-45deg);margin-inline:auto;display:grid;place-items:center;margin-bottom:26px;box-shadow:var(--shadow)}
+.map-card .pin::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--caramel2)}
+.map-card b{display:block;font-family:Lalezar,sans-serif;font-weight:400;font-size:1.4rem;color:var(--brown)}
+.map-card p{font-size:.85rem;color:#6B5444;margin-top:6px}
+@media(max-width:820px){.hm{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin-inline:auto;display:grid;gap:12px}
+.qa{background:#fff;border-radius:18px;border:1px solid rgba(59,36,22,.07);overflow:hidden}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:18px 22px;font-size:.95rem;font-weight:700;color:var(--brown);cursor:pointer;text-align:right}
+.qa button i{width:28px;height:28px;flex:none;border-radius:50%;background:var(--cream2);display:grid;place-items:center;font-style:normal;transition:.25s;font-weight:700}
+.qa.open button i{background:var(--caramel);color:#fff;transform:rotate(45deg)}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--muted);font-size:.88rem}
+.qa .a p{padding:0 22px 20px}
+
+/* ---------- footer ---------- */
+footer{background:var(--brown);color:#D9C6B0;padding:70px 0 0}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:30px;padding-bottom:44px}
+footer .logo{color:#FFF4E6}
+footer p{font-size:.85rem;margin-top:14px;max-width:300px}
+footer h5{color:#FFF4E6;font-size:.95rem;margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:9px;font-size:.85rem}
+footer ul a:hover{color:var(--caramel2)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:40px;height:40px;border-radius:12px;background:rgba(224,176,122,.14);display:grid;place-items:center;color:var(--caramel2);font-size:.8rem;transition:.2s}
+.socials a:hover{background:var(--caramel);color:var(--brown)}
+.copyright{border-top:1px solid rgba(224,176,122,.18);padding:20px 0;font-size:.78rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#B9A48C}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.f-grid{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a href="#top" class="logo">
+      <span class="cup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 8h11v5.5A5.5 5.5 0 0 1 10.5 19h-0A5.5 5.5 0 0 1 5 13.5V8z" fill="currentColor"/><path d="M16 10h1.5a3 3 0 0 1 0 6H16" stroke="currentColor" stroke-width="2"/><path d="M9 3c-.6 1 .6 2 0 3M12 3c-.6 1 .6 2 0 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      شیرین‌کافه
+    </a>
+    <nav class="menu" id="nav">
+      <a href="#top">خانه</a>
+      <a href="#menu">منو</a>
+      <a href="#about">درباره ما</a>
+      <a href="#gallery">گالری</a>
+      <a href="#reviews">نظرات</a>
+      <a href="#reserve">رزرو میز</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <div class="hdr-cta">
+      <a href="#reserve" class="btn btn-caramel">رزرو میز</a>
+      <button class="burger" id="burger" aria-label="منو">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="padding-top:130px">
+  <div class="hero-bg"><img src="assets/img/hero.jpg" alt="فضای گرم و دنج کافه شیرین‌کافه"></div>
+  <div class="wrap">
+    <span class="tag">کافه و شیرینی‌فروشی شیرین‌کافه</span>
+    <h1>یه فنجون آرامش،<br>وسط <span>شلوغی شهر</span></h1>
+    <p>قهوه تازه رست‌شده، شیرینی و کیک روز، صبحانه کامل و گوشه‌ای دنج که دوست نداری ازش بلند شی.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-caramel">دیدن منو</a>
+      <a href="#reserve" class="btn btn-ghost">رزرو میز</a>
+    </div>
+    <div class="hero-stats">
+      <div><b>۱۲+</b><span>سال تجربه</span></div>
+      <div><b>۴۸</b><span>نوع آیتم منو</span></div>
+      <div><b>۴.۹</b><span>امتیاز مشتریان</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9z" fill="currentColor"/><path d="M17 11h1a3 3 0 0 1 0 6h-1" stroke="currentColor" stroke-width="2"/></svg></i><div><b>رست تازه هر هفته</b><small>دانه‌های عربیکا، آسیاب لحظه‌ای</small></div></div>
+    <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 17h16l-2-9H6l-2 9z" fill="currentColor"/><circle cx="12" cy="5" r="2" fill="currentColor"/></svg></i><div><b>شیرینی روز</b><small>هر روز صبح تازه پخته می‌شود</small></div></div>
+    <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#3B2416"/></svg></i><div><b>فضای دنج</b><small>کنار پنجره، خلوت و آرام</small></div></div>
+    <div class="feat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 9a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2.2" fill="none"/><circle cx="12" cy="14" r="2.4" fill="currentColor"/><path d="M12 14l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><div><b>وای‌فای رایگان</b><small>مناسب دورکاری و جلسه‌ها</small></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img rv">
+      <main><img src="assets/img/beans.jpg" alt="دانه‌های قهوه تازه رست‌شده شیرین‌کافه"></main>
+      <div class="about-badge">قهوه تازه،<br>هر روز صبح<small>رست اختصاصی</small></div>
+    </div>
+    <div class="rv">
+      <span class="tag">درباره شیرین‌کافه</span>
+      <h2 class="sec-title">چای و قهوه خوب، بهانه‌ای برای دور هم بودن</h2>
+      <p>شیرین‌کافه از یک آرزوی ساده شروع شد: جایی که بوی نان و قهوه تازه، خستگی روز را از تنت دربیاورد. ما هر روز صبح شیرینی‌ها را خودمان می‌پزیم و دانه‌های قهوه را در کارگاه کوچک خودمان رست می‌کنیم.</p>
+      <p>از صبحانه‌های دیرهنگام تا عصرانه‌های دوستانه، اینجا خوبی و آرامش روی میز حاضر است.</p>
+      <ul>
+        <li>شیرینی و کیک روز، بدون مواد نگهدارنده</li>
+        <li>قهوه و دمنوش با دانه‌های منتخب</li>
+        <li>محیط گرم و مناسب خانواده و دورهمی</li>
+      </ul>
+      <a href="#menu" class="btn btn-main">دیدن منوی کامل</a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">منوی شیرین‌کافه</span>
+      <h2 class="sec-title">منو، تازه و هر روز برگزار</h2>
+      <p class="sec-lead">دسته موردعلاقه‌ت را انتخاب کن. قیمت‌ها به تومان است و همه اقلام هنگام سفارش تازه آماده می‌شوند.</p>
+    </div>
+    <div class="tabs rv" id="tabs">
+      <button class="tab on" data-cat="coffee">قهوه</button>
+      <button class="tab" data-cat="cold">نوشیدنی سرد</button>
+      <button class="tab" data-cat="tea">چای و دمنوش</button>
+      <button class="tab" data-cat="sweet">کیک و شیرینی</button>
+      <button class="tab" data-cat="break">صبحانه</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section id="featured">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">پیشنهاد شیرین‌کافه</span>
+      <h2 class="sec-title">امضای ما، چند انتخاب دوست‌داشتنی</h2>
+    </div>
+    <div class="f-cards">
+      <article class="fc rv">
+        <div class="ph"><img src="assets/img/coffee.jpg" alt="کاپوچینو با لاته‌آرت در شیرین‌کافه"></div>
+        <div class="b">
+          <b>کاپوچینوی امضای شیرین</b>
+          <p>عربیکای تازه رست با شیر کف‌دار مخملی و لاته‌آرت دستی. انتخاب هر روزه مشتری‌های ثابت ما.</p>
+          <div class="row"><span class="stars">★★★★★</span><b>۹۸٬۰۰۰ <small>تومان</small></b></div>
+        </div>
+      </article>
+      <article class="fc rv">
+        <div class="ph"><img src="assets/img/cake.jpg" alt="برش کیک شکلاتی شیرین‌کافه"></div>
+        <div class="b">
+          <b>کیک شکلاتی روز</b>
+          <p>لایه‌های کیک اسفنجی وگان با گاناش شکلات تلخ. هر روز صبح تازه پخته می‌شود.</p>
+          <div class="row"><span class="stars">★★★★★</span><b>۱۱۵٬۰۰۰ <small>تومان</small></b></div>
+        </div>
+      </article>
+      <article class="fc rv">
+        <div class="ph"><img src="assets/img/croissant.jpg" alt="کروسان تازه شیرین‌کافه"></div>
+        <div class="b">
+          <b>کروسان کره‌ای تازه</b>
+          <p>کروسان ورقه‌ای با کره خالص، ترد و پرشده از طعم. برای صبحانه کنار قهوه عالی است.</p>
+          <div class="row"><span class="stars">★★★★★</span><b>۸۵٬۰۰۰ <small>تومان</small></b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">گالری تصاویر</span>
+      <h2 class="sec-title">نگاهی به گوشه‌های شیرین‌کافه</h2>
+      <p class="sec-lead">برای بزرگ دیدن هر عکس روی آن کلیک کن.</p>
+    </div>
+    <div class="g-grid rv">
+      <div class="g-item wide tall" data-img="assets/img/hero.jpg"><img src="assets/img/hero.jpg" alt="فضای داخلی شیرین‌کافه"></div>
+      <div class="g-item" data-img="assets/img/coffee.jpg"><img src="assets/img/coffee.jpg" alt="کاپوچینو لاته‌آرت"></div>
+      <div class="g-item" data-img="assets/img/cheesecake.jpg"><img src="assets/img/cheesecake.jpg" alt="چیزکیک شیرین‌کافه"></div>
+      <div class="g-item" data-img="assets/img/croissant.jpg"><img src="assets/img/croissant.jpg" alt="کروسان تازه"></div>
+      <div class="g-item" data-img="assets/img/beans.jpg"><img src="assets/img/beans.jpg" alt="دانه قهوه تازه رست"></div>
+      <div class="g-item wide" data-img="assets/img/cake.jpg"><img src="assets/img/cake.jpg" alt="کیک شکلاتی روز"></div>
+    </div>
+  </div>
+</section>
+<div class="lb" id="lb"><button aria-label="بستن">✕</button><img src="" alt="نمایش عکس بزرگ"></div>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">نظر مشتریان</span>
+      <h2 class="sec-title">از زبان دوستان شیرین‌کافه</h2>
+    </div>
+    <div class="t-cards">
+      <article class="tc rv">
+        <div class="q">”</div>
+        <p>چند ماهه که هر جمعه صبح میام اینجا. قهوه‌ش واقعاً درجه‌یکه و کیک روزش هیچ وقت تکراری نیست. آروم‌ترین گوشه شهره.</p>
+        <div class="who"><div class="av">س</div><div><b>سارا محمدی</b><small>مشتری همیشگی</small><div class="stars">★★★★★</div></div></div>
+      </article>
+      <article class="tc rv">
+        <div class="q">”</div>
+        <p>برای جلسه‌های دورکاری میام و چند ساعت با خیال راحت کار می‌کنم. اینترنت و فضاش عالیه، پرسنل هم برخورد خیلی خوبی دارن.</p>
+        <div class="who"><div class="av">ع</div><div><b>علی رضایی</b><small>طراح گرافیک</small><div class="stars">★★★★★</div></div></div>
+      </article>
+      <article class="tc rv">
+        <div class="q">”</div>
+        <p>تولد مادرم را اینجا گرفتیم. سفارش کیک و تزئین میز خیلی قشنگ انجام شد. همه مهمون‌ها از شیرینی‌ها تعریف کردن.</p>
+        <div class="who"><div class="av">ن</div><div><b>نگار کریمی</b><small>مهمان جشن تولد</small><div class="stars">★★★★★</div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE -->
+<section id="reserve">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">رزرو میز و سفارش</span>
+      <h2 class="sec-title">میزت را رزرو کن، بقیه‌اش با ما</h2>
+      <p class="sec-lead">فرم زیر را پر کن تا برای رزرو میز یا سفارش کیک و شیرینی با تو هماهنگ کنیم.</p>
+    </div>
+    <div class="rsv">
+      <aside class="rsv-info rv">
+        <div>
+          <h3>همیشه یک میز<br>منتظر توست</h3>
+          <p>برای رزرو میز در آخر هفته‌ها و مناسب‌ها حتماً از قبل هماهنگ کن تا جای دلخواهت را نگه داریم.</p>
+        </div>
+        <div class="contact">
+          <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6.6 3h2.8l1.4 5-2 1.4a13 13 0 0 0 5.8 5.8l1.4-2 5 1.4v2.8a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.2 2 2 0 0 1 6.6 3z" fill="currentColor"/></svg></i><span>۰۲۱-۲۲۳۳۴۴۵۵</span></div>
+          <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11z" fill="currentColor"/><circle cx="12" cy="10" r="2.4" fill="#3B2416"/></svg></i><span>تهران، خیابان ولیعصر، کوچه گلستان، پلاک ۱۲</span></div>
+          <div><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i><span>هر روز از ۸ صبح تا ۱۱ شب</span></div>
+        </div>
+      </aside>
+      <form class="rsv-form rv" id="rsvForm" novalidate>
+        <div class="f-row">
+          <div class="fld"><label for="name">نام و نام خانوادگی</label><input id="name" type="text" placeholder="مثلاً سارا محمدی" autocomplete="name"><div class="err">نامت را کامل بنویس.</div></div>
+          <div class="fld"><label for="phone">شماره تماس</label><input id="phone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" inputmode="tel" autocomplete="tel"><div class="err">یک شماره موبایل معتبر بنویس.</div></div>
+        </div>
+        <div class="f-row">
+          <div class="fld"><label for="date">تاریخ</label><input id="date" type="date"><div class="err">تاریخ را انتخاب کن.</div></div>
+          <div class="fld"><label for="time">ساعت</label><select id="time"><option value="">انتخاب ساعت</option><option>۰۹:۰۰</option><option>۱۰:۰۰</option><option>۱۱:۰۰</option><option>۱۲:۰۰</option><option>۱۳:۰۰</option><option>۱۴:۰۰</option><option>۱۵:۰۰</option><option>۱۶:۰۰</option><option>۱۷:۰۰</option><option>۱۸:۰۰</option><option>۱۹:۰۰</option><option>۲۰:۰۰</option><option>۲۱:۰۰</option><option>۲۲:۰۰</option></select><div class="err">ساعت را انتخاب کن.</div></div>
+        </div>
+        <div class="f-row">
+          <div class="fld"><label for="guests">تعداد نفرات</label><select id="guests"><option value="1">۱ نفر</option><option value="2" selected>۲ نفر</option><option value="3">۳ نفر</option><option value="4">۴ نفر</option><option value="5">۵ نفر</option><option value="6">۶ نفر</option><option value="8">۸ نفر</option></select></div>
+          <div class="fld"><label for="kind">نوع درخواست</label><select id="kind"><option>رزرو میز</option><option>سفارش کیک و شیرینی</option><option>مراسم و دورهمی</option></select></div>
+        </div>
+        <div class="fld"><label for="note">توضیحات (اختیاری)</label><textarea id="note" placeholder="مثلاً: میز کنار پنجره، تولد، سفارش کیک ۸ نفره..."></textarea></div>
+        <button type="submit" class="btn btn-main" style="width:100%">ثبت درخواست رزرو</button>
+        <div class="ok-msg" id="okMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & MAP -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">ساعات کاری و آدرس</span>
+      <h2 class="sec-title">کجا پیدایمان کنی</h2>
+    </div>
+    <div class="hm">
+      <div class="card-h rv">
+        <h3>ساعات کاری شیرین‌کافه</h3>
+        <div class="hrow"><span>شنبه تا چهارشنبه</span><b>۸:۰۰ تا ۲۳:۰۰</b></div>
+        <div class="hrow"><span>پنجشنبه</span><b>۸:۰۰ تا ۲۴:۰۰</b></div>
+        <div class="hrow"><span>جمعه</span><b>۹:۰۰ تا ۲۴:۰۰</b></div>
+        <div class="hrow"><span>سفارش کیک و شیرینی</span><b>حداقل ۲۴ ساعت قبل</b></div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Tehran+Valiasr+Street" target="_blank" rel="noopener">
+          <span>تهران، خیابان ولیعصر، کوچه گلستان، پلاک ۱۲</span>
+          <span>مسیریابی ↗</span>
+        </a>
+      </div>
+      <div class="map-card rv">
+        <div>
+          <div class="pin"></div>
+          <b>شیرین‌کافه</b>
+          <p>انتهای کوچه گلستان، روبه‌روی پارک<br>دو دقیقه پیاده از ایستگاه مترو</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="tag">سوالات پرتکرار</span>
+      <h2 class="sec-title">هرچه باید بدانی</h2>
+    </div>
+    <div class="faq rv" id="faqBox">
+      <div class="qa"><button>برای رزرو میز چقدر قبل باید تماس بگیرم؟<i>+</i></button><div class="a"><p>برای روزهای معمول، چند ساعت قبل کافی است. برای آخر هفته‌ها و جمع‌های بالای ۶ نفر بهتر است حداقل یک روز قبل از طریق فرم رزرو یا تلفن هماهنگ کنی.</p></div></div>
+      <div class="qa"><button>آیا کیک و شیرینی سفارشی برای تولد و مناسب‌ها دارید؟<i>+</i></button><div class="a"><p>بله. کیک با پیام دلخواه، تزئین میز و پک شیرینی برای مهمانی‌ها آماده می‌کنیم. کافی است نوع مناسب و تعداد نفرات را در فرم بنویسی، تا حداقل یک روز قبل از مراسم سفارش ثبت شود.</p></div></div>
+      <div class="qa"><button>امکان دورکاری و استفاده از وای‌فای هست؟<i>+</i></button><div class="a"><p>بله، وای‌فای رایگان داریم و چند میز مخصوص کار با لپ‌تاپ کنار پریز برق قرار گرفته. برای جلسه‌های گروهی هم می‌توانی گوشه آرام شیرین‌کافه را رزرو کنی.</p></div></div>
+      <div class="qa"><button>گزینه‌های گیاهی یا بدون گلوتن دارید؟<i>+</i></button><div class="a"><p>بله، بخشی از کیک‌ها و شیرینی‌ها گیاهی هستند و برای دوستان حساس به گلوتن هم گزینه‌های ویژه داریم. حتماً هنگام سفارش به پرسنل اطلاع بده تا دقیق راهنمایی‌ات کنند.</p></div></div>
+      <div class="qa"><button>پارکینگ یا دسترسی با مترو چطور است؟<i>+</i></button><div class="a"><p>ایستگاه مترو چند دقیقه پیاده فاصله دارد و پارکینگ محدود در کوچه گلستان در دسترس است. در ساعت‌های شلوغ آخر هفته، آمدن با مترو راحت‌تر است.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><span class="cup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 8h11v5.5A5.5 5.5 0 0 1 10.5 19h-0A5.5 5.5 0 0 1 5 13.5V8z" fill="currentColor"/><path d="M16 10h1.5a3 3 0 0 1 0 6H16" stroke="currentColor" stroke-width="2"/><path d="M9 3c-.6 1 .6 2 0 3M12 3c-.6 1 .6 2 0 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span> شیرین‌کافه</a>
+        <p>کافه و شیرینی‌فروشی شیرین‌کافه؛ قهوه تازه، شیرینی روز و یک فنجان آرامش برای تو و دوستانت.</p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام">IG</a>
+          <a href="#" aria-label="تلگرام">TG</a>
+          <a href="#" aria-label="واتساپ">WA</a>
+        </div>
+      </div>
+      <div>
+        <h5>دسترسی سریع</h5>
+        <ul>
+          <li><a href="#top">خانه</a></li>
+          <li><a href="#menu">منو</a></li>
+          <li><a href="#about">درباره ما</a></li>
+          <li><a href="#gallery">گالری</a></li>
+          <li><a href="#reserve">رزرو میز</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>بخش‌ها</h5>
+        <ul>
+          <li><a href="#featured">پیشنهاد شیرین‌کافه</a></li>
+          <li><a href="#reviews">نظرات مشتریان</a></li>
+          <li><a href="#faq">سوالات پرتکرار</a></li>
+          <li><a href="#contact">ساعات کاری</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>تماس با ما</h5>
+        <ul>
+          <li>۰۲۱-۲۲۳۳۴۴۵۵</li>
+          <li>تهران، خیابان ولیعصر، کوچه گلستان، پلاک ۱۲</li>
+          <li>هر روز ۸ صبح تا ۱۱ شب</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© ۱۴۰۴ شیرین‌کافه. همه حقوق محفوظ است.</span>
+      <span>طراحی و توسعه: DigiBenis</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- menu data ---------- */
+const MENU = {
+  coffee: [
+    {ic:"☕", n:"اسپرسو", d:"عربیکای تازه رست، غلیظ و پرعطر", p:"۷۵٬۰۰۰"},
+    {ic:"☕", n:"کاپوچینوی امضای شیرین", d:"عربیکا با شیر کف‌دار و لاته‌آرت دستی", p:"۹۸٬۰۰۰"},
+    {ic:"☕", n:"لاته", d:"شیر مخملی و قهوه ملایم، انتخاب دلچسب", p:"۹۰٬۰۰۰"},
+    {ic:"☕", n:"موکا", d:"ترکیب شکلات تلخ و اسپرسو و شیر", p:"۱۰۵٬۰۰۰"},
+    {ic:"☕", n:"آمریکانو", d:"قهوه دم‌کرده خالص با عطر ملایم", p:"۸۰٬۰۰۰"},
+    {ic:"☕", n:"قهوه ترک", d:"دم‌آوری سنتی با رایحه کاردمو", p:"۸۵٬۰۰۰"},
+    {ic:"☕", n:"فلت وایت", d:"تعادل کامل قهوه و شیر بدون کف", p:"۹۵٬۰۰۰"},
+    {ic:"☕", n:"کارامل ماکیاتو", d:"شیر بخارپز با سس کارامل خانگی", p:"۱۱۰٬۰۰۰"}
+  ],
+  cold: [
+    {ic:"🧊", n:"آیس لاته", d:"قهوه سرد با شیر و یخ تازه", p:"۹۵٬۰۰۰"},
+    {ic:"🧊", n:"آیس آمریکانو", d:"اسپرسو خنک با یخ، تلخی دلپذیر", p:"۸۵٬۰۰۰"},
+    {ic:"🧊", n:"فرپوکارامل", d:"نوشیدنی یخی قهوه و کارامل با خامه", p:"۱۱۵٬۰۰۰"},
+    {ic:"🧊", n:"لیموناد نعنا", d:"نعنا تازه، لیمو و یخ، خنک و معطر", p:"۸۰٬۰۰۰"},
+    {ic:"🧊", n:"موهیتوی کلاسیک", d:"نعنا، لیمو و سودای خنک", p:"۹۰٬۰۰۰"},
+    {ic:"🧊", n:"میلک‌شیک شکلات", d:"شکلات تلخ با بستنی سنتی و خامه", p:"۱۲۰٬۰۰۰"},
+    {ic:"🧊", n:"اسموتی توت‌فرنگی", d:"توت تازه، ماست و شیر با طعم طبیعی", p:"۱۱۰٬۰۰۰"},
+    {ic:"🧊", n:"چای‌یخی هلو", d:"چای سیاه دم‌کرده با هلو و یخ", p:"۸۵٬۰۰۰"}
+  ],
+  tea: [
+    {ic:"🍵", n:"دمنوش آرامش", d:"بابونه، اسطوخودوس و گل محمدی", p:"۷۰٬۰۰۰"},
+    {ic:"🍵", n:"چای ماسالا", d:"ادویه‌های هندی با شیر و دارچین", p:"۹۵٬۰۰۰"},
+    {ic:"🍵", n:"چای سیاه اصیل", d:"چای لاهیجان با نبات و هل", p:"۶۵٬۰۰۰"},
+    {ic:"🍵", n:"دمنوش سرماخوردگی", d:"آویشن، پونه و سیر تازه", p:"۷۵٬۰۰۰"},
+    {ic:"🍵", n:"چای سبز زعفران", d:"چای سبز با زعفران قائنات", p:"۸۰٬۰۰۰"},
+    {ic:"🍵", n:"دمنوش زنجبیل و عسل", d:"زنجبیل تازه، عسل طبیعی و لیمو", p:"۸۵٬۰۰۰"}
+  ],
+  sweet: [
+    {ic:"🍰", n:"کیک شکلاتی روز", d:"اسفنجی وگان با گاناش شکلات تلخ", p:"۱۱۵٬۰۰۰"},
+    {ic:"🍰", n:"چیزکیک نیویورکی", d:"بیشکا کره‌ای و رویه توت‌فرنگی", p:"۱۲۵٬۰۰۰"},
+    {ic:"🥐", n:"کروسان کره‌ای", d:"ورقه‌ای و ترد با کره خالص", p:"۸۵٬۰۰۰"},
+    {ic:"🍪", n:"شیرینی نخودچی", d:"دست‌پز، با هل و گلاب", p:"۶۰٬۰۰۰"},
+    {ic:"🍩", n:"دونات شکلاتی", d:"دونات نرم با روکش شکلات و پودر قند", p:"۷۵٬۰۰۰"},
+    {ic:"🍮", n:"تیرامیسو", d:"لایه‌های ماسکارپونه و قهوه", p:"۱۳۰٬۰۰۰"},
+    {ic:"🍰", n:"براونی فادج", d:"شکلاتی غلیظ با گردو", p:"۱۰۵٬۰۰۰"},
+    {ic:"🍪", n:"ماکارون فرانسوی", d:"۶ عدد، طعم‌های محدود روز", p:"۱۴۰٬۰۰۰"}
+  ],
+  break: [
+    {ic:"🍳", n:"صبحانه کامل شیرین‌کافه", d:"نیمرو، پنیر، گردو، مربا، نان تازه و چای", p:"۲۴۵٬۰۰۰"},
+    {ic:"🥐", n:"کروسان و کره و مربا", d:"کروسان تازه با کره و مربای خانگی", p:"۱۳۵٬۰۰۰"},
+    {ic:"🥞", n:"پنکیک عسل و گردو", d:"۳ عدد پنکیک با عسل و گردو", p:"۱۶۵٬۰۰۰"},
+    {ic:"🍲", n:"عدسی گرم", d:"عدسی خانگی با نان وحشی و پیاز", p:"۹۵٬۰۰۰"},
+    {ic:"🥪", n:"املت اسپانیایی", d:"سوخاری با سیب‌زمینی، پیاز و گوجه", p:"۱۲۰٬۰۰۰"},
+    {ic:"🥑", n:"آووکادو توست", d:"نان سرد و آووکادو با تخم‌مرغ", p:"۱۷۵٬۰۰۰"}
+  ]
+};
+const grid = document.getElementById('menuGrid');
+function renderMenu(cat){
+  grid.innerHTML = MENU[cat].map(m=>`
+    <div class="mi">
+      <div class="ic">${m.ic}</div>
+      <div><h4>${m.n}</h4><p>${m.d}</p></div>
+      <div class="price">${m.p} <small>تومان</small></div>
+    </div>`).join('');
+}
+document.querySelectorAll('#tabs .tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('#tabs .tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on'); renderMenu(t.dataset.cat);
+}));
+renderMenu('coffee');
+
+/* ---------- header ---------- */
+const hdr = document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+const nav = document.getElementById('nav');
+document.getElementById('burger').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+
+/* ---------- lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+document.querySelectorAll('.g-item').forEach(g=>g.addEventListener('click',()=>{
+  lbImg.src = g.dataset.img; lb.classList.add('on');
+}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+
+/* ---------- faq ---------- */
+document.querySelectorAll('#faqBox .qa').forEach(qa=>{
+  const btn = qa.querySelector('button'), a = qa.querySelector('.a');
+  btn.addEventListener('click',()=>{
+    const open = qa.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+  });
+});
+
+/* ---------- reservation form ---------- */
+const form = document.getElementById('rsvForm'), okMsg = document.getElementById('okMsg');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('name'), phone = document.getElementById('phone'), date = document.getElementById('date'), time = document.getElementById('time');
+  const mark = (el, ok) => { el.closest('.fld').classList.toggle('bad', !ok); if(!ok) valid = false; };
+  mark(name, name.value.trim().length >= 3);
+  mark(phone, /^0?9\d{9}$/.test(phone.value.trim().replace(/[^\d]/g,'')));
+  mark(date, date.value !== '');
+  mark(time, time.value !== '');
+  if(!valid){ okMsg.classList.remove('show'); return; }
+  okMsg.textContent = `مرسی ${name.value.trim().split(' ')[0]} جان! درخواستت ثبت شد. تا کمتر از یک ساعت دیگه برات پیام می‌دیم.`;
+  okMsg.classList.add('show');
+  form.reset();
+});
+
+/* ---------- reveal ---------- */
+const io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} }),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
